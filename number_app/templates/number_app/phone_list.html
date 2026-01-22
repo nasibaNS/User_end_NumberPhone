@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phones</title>
+</head>
+<body>
+    <h1>Список телефонов</h1>
+    <a href="{% url 'phone_create' %}"> Добавить телефон</a>
+    <ul>
+        {% for phone in phones %}
+            <li>
+                {{ phone.phone_number }} ({{ phone.user.name }})
+                <a href="{% url 'phone_update' phone.id %}"> Редактировать</a>
+                <a href="{% url 'phone_delete' phone.id %}">  Удалить</a>
+            </li>
+        {% empty %}
+            <li>Нет телефонов</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
